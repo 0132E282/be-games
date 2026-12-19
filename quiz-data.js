@@ -1,13 +1,125 @@
-const steps=[
- {q:'Bạn ong nhỏ có bộ quần áo rất dễ nhận ra. Các bé hãy nhìn xem, cơ thể bạn ong thường có những màu gì nhé?',a:[['🔵','Xanh và trắng'],['🐝','Vàng và đen'],['🟣','Tím và hồng'],['🔴','Đỏ và xanh']],correct:1,tip:'Nhiều loài ong có màu vàng và đen.'},
- {q:'Bạn ong có những đôi cánh nhỏ giúp bạn bay từ bông hoa này sang bông hoa khác. Bé có biết ong có tất cả mấy cánh không?',a:[['🦋','Bốn cánh'],['1️⃣','Một cánh'],['2️⃣','Hai cánh'],['6️⃣','Sáu cánh']],correct:0,tip:'Ong có bốn cánh.'},
- {q:'Trên đầu bạn ong có hai bộ phận nhỏ, giúp ong cảm nhận thế giới xung quanh. Đó là gì nhỉ?',a:[['🎩','Chiếc mũ'],['🌸','Hai bông hoa'],['🐝','Hai chiếc râu'],['🎀','Chiếc nơ']],correct:2,tip:'Ong có hai chiếc râu trên đầu.'},
- {q:'Khi muốn đến thăm những bông hoa trong vườn, bạn ong bay lên không trung. Ong dùng bộ phận nào để bay vậy bé?',a:[['👟','Đôi giày'],['🐟','Vây cá'],['🍃','Chiếc lá'],['🦋','Đôi cánh']],correct:3,tip:'Ong dùng đôi cánh để bay.'},
- {q:'Mỗi ngày, bạn ong chăm chỉ đi tìm mật hoa. Theo bé, ong thường tìm mật hoa ở đâu?',a:[['🌸','Bông hoa'],['🪨','Hòn đá'],['☁️','Đám mây'],['🧊','Tảng băng']],correct:0,tip:'Ong ghé thăm bông hoa để hút mật.'},
- {q:'Ong sống ở đâu?',a:[['💧','Ao nước','pond-icon'],['🪺','Tổ chim','nest-icon'],['🐝','Tổ ong','hive-icon'],['🍃','Chiếc lá','leaf-icon']],correct:2,tip:'Nhiều chú ong cùng sống trong tổ ong.',pictureOnly:true},
- {q:'Khi một chú ong bay ngang qua, đôi khi bé có thể nghe thấy tiếng cánh ong. Âm thanh đó giống tiếng nào dưới đây?',a:[['🐱','Meo meo'],['🐶','Gâu gâu'],['🐝','Vo ve'],['🐔','Ò ó o']],correct:2,tip:'Tiếng ong bay thường được gọi là vo ve.'},
- {q:'Khi ghé thăm nhiều bông hoa, ong vô tình mang phấn hoa đi theo mình. Việc đó có thể giúp những bông hoa làm gì?',a:[['🌧️','Tạo mưa'],['❄️','Tạo tuyết'],['🌙','Làm trời tối'],['🌼','Thụ phấn']],correct:3,tip:'Ong giúp hoa thụ phấn.'},
- {q:'Nếu đang chơi trong vườn và nhìn thấy một tổ ong, bé nên làm gì để an toàn?',a:[['🧍','Đứng xa, báo người lớn'],['🪵','Chọc tổ ong'],['✋','Bắt ong'],['📣','Hét sát tổ']],correct:0,tip:'Bé hãy đứng xa và nhờ người lớn giúp nhé.'},
- {q:'Bạn ong cần những bông hoa để tìm thức ăn. Chúng mình có thể làm gì để giúp khu vườn có nhiều hoa cho ong đến thăm?',a:[['🗑️','Bỏ rác'],['🌱','Trồng, chăm sóc hoa'],['🚫','Ngắt hết hoa'],['🪨','Phủ kín đất bằng đá']],correct:1,tip:'Trồng và chăm sóc hoa giúp khu vườn có thêm hoa.'}
+const steps = [
+  {
+    q: "Bạn ong nhỏ có bộ quần áo rất dễ nhận ra. Các bé hãy nhìn xem, cơ thể bạn ong thường có những màu gì nhé?",
+    a: [
+      ["🐝", "Vàng và đen"],
+      ["🔵", "Xanh và trắng"],
+      ["🟣", "Tím và hồng"],
+      ["🔴", "Đỏ và xanh"],
+    ],
+    correct: 0,
+    tip: "Nhiều loài ong có màu vàng và đen.",
+  },
+  {
+    q: "Bạn ong có những đôi cánh nhỏ giúp bạn bay từ bông hoa này sang bông hoa khác. Bé có biết ong có tất cả mấy cánh không?",
+    a: [
+      ["🦋", "Bốn cánh"],
+      ["1️⃣", "Một cánh"],
+      ["2️⃣", "Hai cánh"],
+      ["6️⃣", "Sáu cánh"],
+    ],
+    correct: 0,
+    tip: "Ong có bốn cánh.",
+  },
+  {
+    q: "Trên đầu bạn ong có hai bộ phận nhỏ, giúp ong cảm nhận thế giới xung quanh. Đó là gì nhỉ?",
+    a: [
+      ["🎩", "Chiếc mũ"],
+      ["🌸", "Hai bông hoa"],
+      ["🐝", "Hai chiếc râu"],
+      ["🎀", "Chiếc nơ"],
+    ],
+    correct: 2,
+    tip: "Ong có hai chiếc râu trên đầu.",
+  },
+  {
+    q: "Khi muốn đến thăm những bông hoa trong vườn, bạn ong bay lên không trung. Ong dùng bộ phận nào để bay vậy bé?",
+    a: [
+      ["👟", "Đôi giày"],
+      ["🐟", "Vây cá"],
+      ["🍃", "Chiếc lá"],
+      ["🦋", "Đôi cánh"],
+    ],
+    correct: 3,
+    tip: "Ong dùng đôi cánh để bay.",
+  },
+  {
+    q: "Mỗi ngày, bạn ong chăm chỉ đi tìm mật hoa. Theo bé, ong thường tìm mật hoa ở đâu?",
+    a: [
+      ["🌸", "Bông hoa"],
+      ["🪨", "Hòn đá"],
+      ["☁️", "Đám mây"],
+      ["🧊", "Tảng băng"],
+    ],
+    correct: 0,
+    tip: "Ong ghé thăm bông hoa để hút mật.",
+  },
+  {
+    q: "Ong sống ở đâu?",
+    a: [
+      ["💧", "Ao nước", "pond-icon"],
+      ["🪺", "Tổ chim", "nest-icon"],
+      ["🐝", "Tổ ong", "hive-icon"],
+      ["🍃", "Chiếc lá", "leaf-icon"],
+    ],
+    correct: 2,
+    tip: "Nhiều chú ong cùng sống trong tổ ong.",
+    pictureOnly: true,
+  },
+  {
+    q: "Khi một chú ong bay ngang qua, đôi khi bé có thể nghe thấy tiếng cánh ong. Âm thanh đó giống tiếng nào dưới đây?",
+    a: [
+      ["🐱", "Meo meo"],
+      ["🐶", "Gâu gâu"],
+      ["🐝", "Vo ve"],
+      ["🐔", "Ò ó o"],
+    ],
+    correct: 2,
+    tip: "Tiếng ong bay thường được gọi là vo ve.",
+  },
+  {
+    q: "Khi ghé thăm nhiều bông hoa, ong vô tình mang phấn hoa đi theo mình. Việc đó có thể giúp những bông hoa làm gì?",
+    a: [
+      ["🌧️", "Tạo mưa"],
+      ["❄️", "Tạo tuyết"],
+      ["🌙", "Làm trời tối"],
+      ["🌼", "Thụ phấn"],
+    ],
+    correct: 3,
+    tip: "Ong giúp hoa thụ phấn.",
+  },
+  {
+    q: "Nếu đang chơi trong vườn và nhìn thấy một tổ ong, bé nên làm gì để an toàn?",
+    a: [
+      ["🧍", "Đứng xa, báo người lớn"],
+      ["🪵", "Chọc tổ ong"],
+      ["✋", "Bắt ong"],
+      ["📣", "Hét sát tổ"],
+    ],
+    correct: 0,
+    tip: "Bé hãy đứng xa và nhờ người lớn giúp nhé.",
+  },
+  {
+    q: "Bạn ong cần những bông hoa để tìm thức ăn. Chúng mình có thể làm gì để giúp khu vườn có nhiều hoa cho ong đến thăm?",
+    a: [
+      ["🗑️", "Bỏ rác"],
+      ["🌱", "Trồng, chăm sóc hoa"],
+      ["🚫", "Ngắt hết hoa"],
+      ["🪨", "Phủ kín đất bằng đá"],
+    ],
+    correct: 1,
+    tip: "Trồng và chăm sóc hoa giúp khu vườn có thêm hoa.",
+  },
 ];
-const beeLines=['Cảm ơn bé! Chúng mình đã tìm được một bông hoa. Hãy cùng tìm thêm nhé!','Tuyệt quá! Bé giúp mình tìm được hai bông hoa rồi. Đi tiếp nào!','Giỏi lắm! Chúng mình đã có ba bông hoa. Cùng tìm bông tiếp theo nhé!','Cảm ơn bé thật nhiều! Bốn bông hoa đang chờ trong giỏ của mình rồi!','Hoan hô! Bé và mình đã tìm được năm bông hoa. Cùng cố gắng nhé!','Bé giỏi quá! Chúng mình đã tìm thấy sáu bông hoa rồi!','Yay! Nhờ có bé, mình đã tìm được bảy bông hoa. Cùng đi tiếp nhé!','Tuyệt vời! Chúng mình có tám bông hoa rồi. Sắp đủ rồi đó!','Cảm ơn bé! Chúng mình đã tìm được chín bông hoa. Chỉ còn một bông nữa thôi!','Cảm ơn bé thật nhiều! Chúng mình đã tìm đủ mười bông hoa rồi. Bé giỏi lắm!'];
+const beeLines = [
+  "Cảm ơn bé! Chúng mình đã tìm được một bông hoa. Hãy cùng tìm thêm nhé!",
+  "Tuyệt quá! Bé giúp mình tìm được hai bông hoa rồi. Đi tiếp nào!",
+  "Giỏi lắm! Chúng mình đã có ba bông hoa. Cùng tìm bông tiếp theo nhé!",
+  "Cảm ơn bé thật nhiều! Bốn bông hoa đang chờ trong giỏ của mình rồi!",
+  "Hoan hô! Bé và mình đã tìm được năm bông hoa. Cùng cố gắng nhé!",
+  "Bé giỏi quá! Chúng mình đã tìm thấy sáu bông hoa rồi!",
+  "Yay! Nhờ có bé, mình đã tìm được bảy bông hoa. Cùng đi tiếp nhé!",
+  "Tuyệt vời! Chúng mình có tám bông hoa rồi. Sắp đủ rồi đó!",
+  "Cảm ơn bé! Chúng mình đã tìm được chín bông hoa. Chỉ còn một bông nữa thôi!",
+  "Cảm ơn bé thật nhiều! Chúng mình đã tìm đủ mười bông hoa rồi. Bé giỏi lắm!",
+];
