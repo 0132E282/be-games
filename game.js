@@ -1,22 +1,148 @@
-const steps=[
- {q:'Bạn ong nhỏ có bộ quần áo rất dễ nhận ra. Các bé hãy nhìn xem, cơ thể bạn ong thường có những màu gì nhé?',a:[['🔵','Xanh và trắng'],['🐝','Vàng và đen'],['🟣','Tím và hồng'],['🔴','Đỏ và xanh']],correct:1,tip:'Nhiều loài ong có màu vàng và đen.'},
- {q:'Bạn ong có những đôi cánh nhỏ giúp bạn bay từ bông hoa này sang bông hoa khác. Bé có biết ong có tất cả mấy cánh không?',a:[['🦋','Bốn cánh'],['1️⃣','Một cánh'],['2️⃣','Hai cánh'],['6️⃣','Sáu cánh']],correct:0,tip:'Ong có bốn cánh.'},
- {q:'Trên đầu bạn ong có hai bộ phận nhỏ, giúp ong cảm nhận thế giới xung quanh. Đó là gì nhỉ?',a:[['🎩','Chiếc mũ'],['🌸','Hai bông hoa'],['🐝','Hai chiếc râu'],['🎀','Chiếc nơ']],correct:2,tip:'Ong có hai chiếc râu trên đầu.'},
- {q:'Khi muốn đến thăm những bông hoa trong vườn, bạn ong bay lên không trung. Ong dùng bộ phận nào để bay vậy bé?',a:[['👟','Đôi giày'],['🐟','Vây cá'],['🍃','Chiếc lá'],['🦋','Đôi cánh']],correct:3,tip:'Ong dùng đôi cánh để bay.'},
- {q:'Mỗi ngày, bạn ong chăm chỉ đi tìm mật hoa. Theo bé, ong thường tìm mật hoa ở đâu?',a:[['🌸','Bông hoa'],['🪨','Hòn đá'],['☁️','Đám mây'],['🧊','Tảng băng']],correct:0,tip:'Ong ghé thăm bông hoa để hút mật.'},
- {q:'Sau khi bay đi tìm thức ăn, những chú ong trở về nơi chúng sống cùng nhau. Bé có biết nơi đó gọi là gì không?',a:[['🌊','Biển'],['🏠','Tổ ong'],['🚗','Ô tô'],['☁️','Đám mây']],correct:1,tip:'Nhiều chú ong cùng sống trong tổ ong.'},
- {q:'Khi một chú ong bay ngang qua, đôi khi bé có thể nghe thấy tiếng cánh ong. Âm thanh đó giống tiếng nào dưới đây?',a:[['🐱','Meo meo'],['🐶','Gâu gâu'],['🐝','Vo ve'],['🐔','Ò ó o']],correct:2,tip:'Tiếng ong bay thường được gọi là vo ve.'},
- {q:'Khi ghé thăm nhiều bông hoa, ong vô tình mang phấn hoa đi theo mình. Việc đó có thể giúp những bông hoa làm gì?',a:[['🌧️','Tạo mưa'],['❄️','Tạo tuyết'],['🌙','Làm trời tối'],['🌼','Thụ phấn']],correct:3,tip:'Ong giúp hoa thụ phấn.'},
- {q:'Nếu đang chơi trong vườn và nhìn thấy một tổ ong, bé nên làm gì để an toàn?',a:[['🧍','Đứng xa, báo người lớn'],['🪵','Chọc tổ ong'],['✋','Bắt ong'],['📣','Hét sát tổ']],correct:0,tip:'Bé hãy đứng xa và nhờ người lớn giúp nhé.'},
- {q:'Bạn ong cần những bông hoa để tìm thức ăn. Chúng mình có thể làm gì để giúp khu vườn có nhiều hoa cho ong đến thăm?',a:[['🗑️','Bỏ rác'],['🌱','Trồng, chăm sóc hoa'],['🚫','Ngắt hết hoa'],['🪨','Phủ kín đất bằng đá']],correct:1,tip:'Trồng và chăm sóc hoa giúp khu vườn có thêm hoa.'}
-];
-const beeLines=['Cảm ơn bé! Chúng mình đã tìm được một bông hoa. Hãy cùng tìm thêm nhé!','Tuyệt quá! Bé giúp mình tìm được hai bông hoa rồi. Đi tiếp nào!','Giỏi lắm! Chúng mình đã có ba bông hoa. Cùng tìm bông tiếp theo nhé!','Cảm ơn bé thật nhiều! Bốn bông hoa đang chờ trong giỏ của mình rồi!','Hoan hô! Bé và mình đã tìm được năm bông hoa. Cùng cố gắng nhé!','Bé giỏi quá! Chúng mình đã tìm thấy sáu bông hoa rồi!','Yay! Nhờ có bé, mình đã tìm được bảy bông hoa. Cùng đi tiếp nhé!','Tuyệt vời! Chúng mình có tám bông hoa rồi. Sắp đủ rồi đó!','Cảm ơn bé! Chúng mình đã tìm được chín bông hoa. Chỉ còn một bông nữa thôi!','Cảm ơn bé thật nhiều! Chúng mình đã tìm đủ mười bông hoa rồi. Bé giỏi lắm!'];
-let index=0,collected=0,answered=false;const question=document.querySelector('#question'),answers=document.querySelector('#answers'),feedback=document.querySelector('#feedback'),next=document.querySelector('#next'),progress=document.querySelector('#progress'),playing=document.querySelector('#playing'),result=document.querySelector('#result'),hint=document.querySelector('.hint'),flowers=document.querySelector('#flowers'),bee=document.querySelector('#trail-bee');
-const mascot=document.querySelector('.bee'),speech=document.querySelector('#bee-speech');function setMood(sad){mascot.src=sad?'docs/design/images/bee-new-cry.png':'docs/design/images/bee-new-happy.png';mascot.alt=sad?'Bạn ong hơi buồn, cùng thử lại nhé':'Bạn ong vàng đang vui vẻ bay';}
-function updateJourney(){progress.textContent=`Đã thu thập ${collected} / ${steps.length} bông hoa`;flowers.setAttribute('aria-label',`Đã thu thập ${collected} trong ${steps.length} bông hoa`);flowers.replaceChildren();steps.forEach((_,i)=>{const flower=document.createElement('span');flower.className='flower'+(i<collected?' collected':'')+(i===index&&collected<steps.length?' current':'');flower.textContent=i<collected?'🌼':'🌸';flower.setAttribute('aria-hidden','true');flowers.append(flower)});}
-function finishStep(button,tip){if(answered)return;answered=true;setMood(false);collected++;document.dispatchEvent(new CustomEvent('bee:flower'));button.classList.add('correct');const thanks=beeLines[collected-1];speech.textContent=thanks;speech.hidden=false;const x=bee.offsetLeft,w=speech.offsetWidth;speech.style.left=Math.max(0,Math.min(x+bee.offsetWidth/2-w/2,journey.clientWidth-w))-x+'px';feedback.replaceChildren(document.createTextNode('Giỏi lắm! '+tip));const spoken=document.createElement('span');spoken.className='visually-hidden';spoken.textContent=' '+thanks;feedback.append(spoken);if(window.BeeVoice)BeeVoice.sayRecorded(collected,thanks);next.hidden=false;updateJourney()}
-let transitionTimeline;const journey=document.querySelector('.journey');function render(moveFocus=false){if(window.BeeVoice)BeeVoice.stop();if(transitionTimeline)transitionTimeline.pause();if(window.BeeFlight)BeeFlight.cancel();const item=steps[index];answered=false;speech.hidden=true;setMood(false);question.textContent=item.q;question.dataset.voiceIndex=String(index);hint.textContent='Bé hãy chọn một hình nhé!';feedback.textContent='Ong đang bay đến bông hoa tiếp theo…';next.hidden=true;question.hidden=true;hint.hidden=true;answers.hidden=true;playing.setAttribute('aria-busy','true');journey.classList.remove('traveling');void journey.offsetWidth;journey.classList.add('traveling');answers.replaceChildren();answers.style.animation='none';void answers.offsetWidth;answers.style.animation='';updateJourney();item.a.forEach(([icon,label],i)=>{const button=document.createElement('button');button.className='answer';button.type='button';const picture=document.createElement('span');picture.className='picture';picture.setAttribute('aria-hidden','true');picture.textContent=icon;button.append(picture,document.createTextNode(label));button.addEventListener('click',()=>{if(answered)return;if(i===item.correct){finishStep(button,item.tip)}else{setMood(true);button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');feedback.textContent='Không sao đâu bé ơi! Mình cùng cố gắng và thử lại nhé!';if(window.BeeVoice)BeeVoice.sayComfort(feedback.textContent)}});answers.append(button)});const show=()=>{question.hidden=false;hint.hidden=false;answers.hidden=false;feedback.textContent='Chọn hình bé nghĩ là đúng nhé!';playing.removeAttribute('aria-busy');journey.classList.remove('traveling');if(window.BeeVoice)BeeVoice.sayQuestion(index,question.textContent);if(moveFocus){question.setAttribute('tabindex','-1');question.focus()}};const flower=flowers.querySelector('.flower.current');const gardenRect=journey.getBoundingClientRect(),flowerRect=flower.getBoundingClientRect();const targetX=flowerRect.left+flowerRect.width/2-gardenRect.left-bee.offsetWidth/2;const targetY=Math.max(0,flowerRect.top-gardenRect.top-bee.offsetHeight+24);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof anime==='undefined'){bee.style.left=targetX+'px';bee.style.top=targetY+'px';show()}else{const bloom=()=>{transitionTimeline=anime.timeline({complete:show});transitionTimeline.add({targets:flower,scale:[.55,1],opacity:[.45,1],duration:350,easing:'easeOutQuad'})};if(!window.BeeFlight||!BeeFlight.move(bee,targetX,targetY,bloom)){transitionTimeline=anime.timeline({complete:bloom});transitionTimeline.add({targets:bee,left:targetX,top:targetY,duration:750,easing:'easeInOutQuad'})}}}
-next.addEventListener('click',()=>{if(window.BeeVoice)BeeVoice.stop();index++;if(index===steps.length){playing.hidden=true;result.hidden=false;updateJourney();document.querySelector('#restart').focus()}else{progress.setAttribute('tabindex','-1');progress.focus();render(true)}});document.querySelector('#restart').addEventListener('click',()=>{index=0;collected=0;result.hidden=true;playing.hidden=false;progress.setAttribute('tabindex','-1');progress.focus();render(true)});const introScreen=document.querySelector('#intro-screen'),introSkip=document.querySelector('#intro-skip'),mainScene=document.querySelector('main.scene');let introStarted=false;
-function startGame(){if(introStarted)return;introStarted=true;if(window.BeeVoice)BeeVoice.activate();introScreen.hidden=true;mainScene.hidden=false;progress.setAttribute('tabindex','-1');progress.focus();render(true)}
-introSkip.addEventListener('click',startGame);
-introSkip.focus();
+'use strict';
+const $ = (id) => document.getElementById(id);
+const voice = window.BeeVoice;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const welcome = $('welcome'), game = $('game'), question = $('question');
+const playing = $('playing'), result = $('result'), count = $('count'), flowers = $('flowers');
+const answers = $('answers'), feedback = $('feedback'), next = $('next'), q6Note = $('q6-note');
+const total = steps.length;
+
+const flightGuide = $('flight-guide'), flightMascot = $('flight-mascot');
+let index = 0, collected = 0, answered = false;
+
+function symbol(name, className) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', '#' + name);
+  svg.append(use);
+  return svg;
+}
+
+function mood(value) {
+  if (flightMascot.dataset.mood === value) return;
+  flightMascot.dataset.mood = value;
+  flightMascot.classList.toggle('pose-sad', value === 'sad');
+}
+
+function progress() {
+  const target = Math.min(collected, total - 1);
+  flightGuide.style.setProperty('--bee-pos', ((target + 0.5) * 100 / total) + '%');
+  count.textContent = collected + '/' + total;
+  count.setAttribute('aria-label', 'Đã thu thập ' + collected + ' trong ' + total + ' bông hoa');
+  flowers.setAttribute('aria-label', count.getAttribute('aria-label'));
+  flowers.replaceChildren(...steps.map((_, i) => symbol('petal-flower', 'flower' + (i < collected ? ' filled' : '') + (i === collected ? ' current' : ''))));
+}
+
+function setFeedback(kind, message) {
+  feedback.dataset.kind = kind;
+  feedback.textContent = message;
+}
+
+function choose(option, button) {
+  if (answered) return;
+  const item = steps[index];
+  if (option !== item.correct) {
+    mood('sad');
+    answers.querySelectorAll('.wrong').forEach(el => el.classList.remove('wrong'));
+    button.classList.add('wrong');
+    setFeedback('retry', 'Chưa đúng rồi. Bé thử chọn hình khác nhé!');
+    voice?.sayComfort(feedback.textContent);
+    return;
+  }
+  answered = true;
+  mood('happy');
+  collected++;
+  for (const choice of answers.children) {
+    choice.classList.remove('wrong');
+    choice.setAttribute('aria-disabled', 'true');
+  }
+  button.classList.add('correct');
+  button.setAttribute('aria-label', button.textContent.trim() + ', đáp án đúng');
+  const mark = document.createElement('span');
+  mark.className = 'check'; mark.textContent = '✓'; mark.setAttribute('aria-hidden', 'true');
+  button.append(mark);
+  setFeedback('correct', 'Đúng rồi! ' + item.tip);
+  progress();
+  next.textContent = collected === total ? 'Xem vòng hoa' : 'Hoa tiếp theo';
+  next.hidden = false;
+  voice?.sayRecorded(collected, beeLines[collected - 1]);
+  next.focus();
+}
+
+function drawQuestion() {
+  const item = steps[index];
+  answered = false;
+  mood('happy');
+  question.hidden = false;
+  question.textContent = item.q;
+  question.dataset.voiceIndex = String(index);
+  $('step-label').textContent = 'Câu ' + (index + 1) + '/' + total;
+  setFeedback('hint', 'Bé hãy chọn một hình nhé!');
+  next.hidden = true;
+  q6Note.hidden = index !== 5;
+  answers.classList.toggle('picture-only', Boolean(item.pictureOnly));
+  answers.replaceChildren(...item.a.map(([icon, label, illustration], i) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'answer';
+    const picture = document.createElement('span');
+    picture.className = 'picture';
+    picture.setAttribute('aria-hidden', 'true');
+    const custom = illustration || (icon === '🍃' ? 'leaf-icon' : null);
+    if (custom) picture.append(symbol(custom, 'option-icon'));
+    else if (icon === '🐝') {
+      const pic = document.createElement('span');
+      pic.className = 'option-mascot mascot-sprite pose-answer';
+      picture.append(pic);
+    } else picture.textContent = icon;
+    const caption = document.createElement('span');
+    caption.className = 'answer-caption';
+    caption.textContent = label;
+    button.append(picture, caption);
+    button.addEventListener('click', () => choose(i, button));
+    return button;
+  }));
+  progress();
+  voice?.sayQuestion(index, item.q);
+  question.focus({preventScroll: true});
+}
+
+function reset() {
+  index = 0; collected = 0;
+  playing.hidden = false; result.hidden = true;
+  drawQuestion();
+  window.scrollTo(0, 0);
+}
+
+function showResult() {
+  voice?.playFinish();
+  question.hidden = true;
+  playing.hidden = true; result.hidden = false;
+  game.classList.add('celebration');
+  const wreath = $('wreath');
+  wreath.querySelectorAll('.wreath-flower').forEach(el => el.remove());
+  for (let i = 0; i < total; i++) {
+    const petal = symbol('petal-flower', 'flower filled wreath-flower');
+    const radians = i * 2 * Math.PI / total;
+    petal.style.setProperty('--x', (50 + 42 * Math.sin(radians)) + '%');
+    petal.style.setProperty('--y', (50 - 42 * Math.cos(radians)) + '%');
+    wreath.append(petal);
+  }
+  $('result-title').focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+
+$('start').addEventListener('click', () => {
+  voice?.activate();
+  welcome.hidden = true; game.hidden = false;
+  reset();
+});
+$('replay').addEventListener('click', () => voice?.sayQuestion(index, steps[index].q));
+next.addEventListener('click', () => {
+  if (!answered) return;
+  voice?.stop();
+  if (collected === total) showResult();
+  else { index++; drawQuestion(); window.scrollTo(0, 0); }
+});
+$('restart').addEventListener('click', () => { game.classList.remove('celebration'); reset(); });
