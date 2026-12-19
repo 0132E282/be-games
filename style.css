@@ -131,3 +131,23 @@ h1 { font-size: clamp(3.3rem, 10.6vw, 6.2rem); font-weight: 950; letter-spacing:
   #voice-toggle[aria-pressed="false"]::before { content: "🔇"; }
   .game-label { font-size: .76rem; line-height: 1.15; text-align: right; }
 }
+
+/* Four hand-painted poses, positioned within the transparent 2×2 atlas. */
+.mascot-sprite {
+  display: block;
+  aspect-ratio: 1;
+  background: transparent url("assets/art/bee-paper-sprites.webp") 0 0 / 200% 200% no-repeat;
+}
+.pose-flight { background-position: 0 0; }
+.pose-sad { background-position: 100% 0; }
+.pose-celebrate { background-position: 0 100%; }
+.pose-answer { background-position: 100% 100%; }
+.welcome-bee { width: clamp(190px, 43vw, 290px); margin-top: 0; }
+.flight-mascot { width: 47px; top: -8px; }
+.answer .option-mascot { width: clamp(50px,12vw,81px); height: auto; }
+.result-bee { width: 69%; }
+@media (max-height: 690px) and (max-width: 480px) {
+  .welcome-bee { width: clamp(145px, 40vw, 192px); }
+}
+/* Keep the storybook cover to the mockup's two lines. */
+.title-cloud h1 { font-size: clamp(2.45rem, 10.5vw, 5.1rem); }

@@ -7,7 +7,7 @@
 <meta name="description" content="Cùng bạn Ong khám phá khu vườn và tìm đủ mười bông hoa trong trò chơi tranh dành cho bé.">
 <title>Vườn hoa tí hon · Bé cùng ong khám phá</title>
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="docs/design/images/bee-new-cry.png" fetchpriority="low">
+<link rel="preload" as="image" href="assets/art/bee-paper-sprites.webp">
 <script src="quiz-data.js" defer></script>
 <script src="voice.js" defer></script>
 <script src="game.js" defer></script>
@@ -55,23 +55,23 @@
     <div class="welcome-content">
       <span class="welcome-label">Bé cùng ong khám phá</span>
       <div class="title-cloud"><h1 id="game-title">Vườn hoa<br>tí hon</h1></div>
-      <img class="welcome-bee mascot-sprite" src="docs/design/images/bee-new-happy.png" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+      <span class="welcome-bee mascot-sprite pose-flight" aria-hidden="true"></span>
       <div class="welcome-actions">
         <p>Cùng bạn Ong tìm đủ 10 bông hoa nhé!</p>
         <button class="primary" id="start" type="button">Bắt đầu</button>
-        <button class="sound" id="intro-voice-toggle" type="button" aria-pressed="true">🔊 Tắt giọng nói</button>
+        <button class="sound" id="intro-voice-toggle" type="button" aria-pressed="true">🔊 Tắt âm thanh</button>
       </div>
     </div>
   </section>
   <section class="game paper-frame" id="game" aria-label="Vườn hoa tí hon" hidden>
     <header class="game-bar">
-      <button class="sound" id="voice-toggle" type="button" aria-pressed="true">🔊 Tắt giọng nói</button>
+      <button class="sound" id="voice-toggle" type="button" aria-pressed="true">🔊 Tắt âm thanh</button>
       <span class="game-label">Vườn hoa tí hon</span>
       <output class="count" id="count" aria-label="Số hoa đã thu thập">0/10</output>
     </header>
     <p class="voice-status" id="voice-status" role="status"></p>
     <div class="flight-guide" id="flight-guide">
-      <img class="flight-mascot mascot-sprite" id="flight-mascot" src="docs/design/images/bee-new-happy.png" alt="" width="1536" height="1024" decoding="async">
+      <span class="flight-mascot mascot-sprite pose-flight" id="flight-mascot" aria-hidden="true"></span>
       <div class="flower-track" id="flowers" aria-label="Đã thu thập 0 trong 10 bông hoa"></div>
     </div>
     <section id="playing" aria-labelledby="question">
@@ -88,7 +88,7 @@
     <section id="result" class="result" aria-labelledby="result-title" hidden>
       <p class="eyebrow">Bạn Ong cảm ơn bé!</p>
       <h2 id="result-title" tabindex="-1">Đủ 10 bông hoa!</h2>
-      <div class="wreath" id="wreath" aria-hidden="true"><img class="result-bee mascot-sprite" src="docs/design/images/bee-new-happy.png" alt="" width="1536" height="1024" decoding="async"></div>
+      <div class="wreath" id="wreath" aria-hidden="true"><span class="result-bee mascot-sprite pose-celebrate" aria-hidden="true"></span></div>
       <p>Bé đã giúp bạn Ong tìm được cả một vòng hoa.</p>
       <button class="primary" id="restart" type="button">Chơi lại</button>
     </section>

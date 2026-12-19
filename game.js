@@ -6,7 +6,7 @@ const welcome = $('welcome'), game = $('game'), question = $('question');
 const playing = $('playing'), result = $('result'), count = $('count'), flowers = $('flowers');
 const answers = $('answers'), feedback = $('feedback'), next = $('next'), q6Note = $('q6-note');
 const total = steps.length;
-const sprite = { happy: 'docs/design/images/bee-new-happy.png', sad: 'docs/design/images/bee-new-cry.png' };
+
 const flightGuide = $('flight-guide'), flightMascot = $('flight-mascot');
 let index = 0, collected = 0, answered = false;
 
@@ -23,7 +23,7 @@ function symbol(name, className) {
 function mood(value) {
   if (flightMascot.dataset.mood === value) return;
   flightMascot.dataset.mood = value;
-  flightMascot.src = sprite[value];
+  flightMascot.classList.toggle('pose-sad', value === 'sad');
 }
 
 function progress() {
@@ -92,10 +92,8 @@ function drawQuestion() {
     const custom = illustration || (icon === '🍃' ? 'leaf-icon' : null);
     if (custom) picture.append(symbol(custom, 'option-icon'));
     else if (icon === '🐝') {
-      const pic = document.createElement('img');
-      pic.className = 'option-mascot mascot-sprite';
-      pic.src = sprite.happy; pic.alt = '';
-      pic.width = 1536; pic.height = 1024;
+      const pic = document.createElement('span');
+      pic.className = 'option-mascot mascot-sprite pose-answer';
       picture.append(pic);
     } else picture.textContent = icon;
     const caption = document.createElement('span');
@@ -118,7 +116,7 @@ function reset() {
 }
 
 function showResult() {
-  voice?.stop();
+  voice?.playFinish();
   question.hidden = true;
   playing.hidden = true; result.hidden = false;
   game.classList.add('celebration');
