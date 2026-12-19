@@ -6,6 +6,8 @@ const welcome = $('welcome'), game = $('game'), question = $('question');
 const playing = $('playing'), result = $('result'), count = $('count'), flowers = $('flowers');
 const answers = $('answers'), feedback = $('feedback'), next = $('next'), q6Note = $('q6-note');
 const total = steps.length;
+const sprite = { happy: 'docs/design/images/bee-new-happy.png', sad: 'docs/design/images/bee-new-cry.png' };
+const flightGuide = $('flight-guide'), flightMascot = $('flight-mascot');
 let index = 0, collected = 0, answered = false;
 
 function symbol(name, className) {
@@ -18,7 +20,15 @@ function symbol(name, className) {
   return svg;
 }
 
+function mood(value) {
+  if (flightMascot.dataset.mood === value) return;
+  flightMascot.dataset.mood = value;
+  flightMascot.src = sprite[value];
+}
+
 function progress() {
+  const target = Math.min(collected, total - 1);
+  flightGuide.style.setProperty('--bee-pos', ((target + 0.5) * 100 / total) + '%');
   count.textContent = collected + '/' + total;
   count.setAttribute('aria-label', 'Đã thu thập ' + collected + ' trong ' + total + ' bông hoa');
   flowers.setAttribute('aria-label', count.getAttribute('aria-label'));
@@ -34,6 +44,7 @@ function choose(option, button) {
   if (answered) return;
   const item = steps[index];
   if (option !== item.correct) {
+    mood('sad');
     answers.querySelectorAll('.wrong').forEach(el => el.classList.remove('wrong'));
     button.classList.add('wrong');
     setFeedback('retry', 'Chưa đúng rồi. Bé thử chọn hình khác nhé!');
@@ -41,6 +52,7 @@ function choose(option, button) {
     return;
   }
   answered = true;
+  mood('happy');
   collected++;
   for (const choice of answers.children) {
     choice.classList.remove('wrong');
@@ -62,6 +74,7 @@ function choose(option, button) {
 function drawQuestion() {
   const item = steps[index];
   answered = false;
+  mood('happy');
   question.hidden = false;
   question.textContent = item.q;
   question.dataset.voiceIndex = String(index);
@@ -75,8 +88,14 @@ function drawQuestion() {
     const picture = document.createElement('span');
     picture.className = 'picture';
     picture.setAttribute('aria-hidden', 'true');
-    const custom = label === 'Tổ ong' ? 'hive-icon' : icon === '🐝' ? 'bee-icon' : icon === '🍃' ? 'leaf-icon' : null;
-    if (custom) picture.append(symbol(custom, 'option-icon'));
+    const custom = label === 'Tổ ong' ? 'hive-icon' : icon === '🍃' ? 'leaf-icon' : null;
+    if (icon === '🐝') {
+      const pic = document.createElement('img');
+      pic.className = 'option-mascot mascot-sprite';
+      pic.src = sprite.happy; pic.alt = '';
+      pic.width = 1536; pic.height = 1024;
+      picture.append(pic);
+    } else if (custom) picture.append(symbol(custom, 'option-icon'));
     else picture.textContent = icon;
     const caption = document.createElement('span');
     caption.textContent = label;
