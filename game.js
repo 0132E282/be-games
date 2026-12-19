@@ -82,22 +82,24 @@ function drawQuestion() {
   setFeedback('hint', 'Bé hãy chọn một hình nhé!');
   next.hidden = true;
   q6Note.hidden = index !== 5;
-  answers.replaceChildren(...item.a.map(([icon, label], i) => {
+  answers.classList.toggle('picture-only', Boolean(item.pictureOnly));
+  answers.replaceChildren(...item.a.map(([icon, label, illustration], i) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'answer';
     const picture = document.createElement('span');
     picture.className = 'picture';
     picture.setAttribute('aria-hidden', 'true');
-    const custom = label === 'Tổ ong' ? 'hive-icon' : icon === '🍃' ? 'leaf-icon' : null;
-    if (icon === '🐝') {
+    const custom = illustration || (icon === '🍃' ? 'leaf-icon' : null);
+    if (custom) picture.append(symbol(custom, 'option-icon'));
+    else if (icon === '🐝') {
       const pic = document.createElement('img');
       pic.className = 'option-mascot mascot-sprite';
       pic.src = sprite.happy; pic.alt = '';
       pic.width = 1536; pic.height = 1024;
       picture.append(pic);
-    } else if (custom) picture.append(symbol(custom, 'option-icon'));
-    else picture.textContent = icon;
+    } else picture.textContent = icon;
     const caption = document.createElement('span');
+    caption.className = 'answer-caption';
     caption.textContent = label;
     button.append(picture, caption);
     button.addEventListener('click', () => choose(i, button));
