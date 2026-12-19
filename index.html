@@ -1,1 +1,88 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bé cùng ong khám phá</title><link rel="stylesheet" href="style.css"><script src="vendor/anime-3.2.2.min.js" defer></script><script src="vendor/three-0.160.1.min.js" defer></script><script src="effects.js" defer></script><script src="vendor/phaser-3.90.0.min.js" defer></script><script src="phaser-flight.js" defer></script><script src="voice.js" defer></script><script src="game.js" defer></script></head><body><section id="intro-screen" class="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title"><div class="intro-card"><p class="intro-kicker">🐝 XIN CHÀO BẠN NHỎ!</p><h1 id="intro-title">Cùng ong đi tìm hoa nhé!</h1><p>Giúp bạn Ong khám phá khu vườn và tìm đủ 10 bông hoa nào!</p><div class="intro-flight" aria-hidden="true"><img src="docs/design/images/bee-new-happy.png" alt=""><span>🌼</span></div><div class="intro-actions"><button id="intro-skip" type="button">Bắt đầu →</button><button id="intro-voice-toggle" class="intro-voice" type="button" aria-pressed="true">🔊 Tắt giọng nói</button></div></div></section><main class="scene" hidden><header><span class="brand">🐝 VƯỜN ONG NHỎ</span><div class="voice-controls"><button id="voice-toggle" type="button" aria-pressed="true">🔊 Tắt giọng nói</button><span id="voice-status" class="visually-hidden" role="status" aria-live="polite"></span></div></header><section class="intro"><div><p class="eyebrow">MỘT CHUYẾN PHIÊU LƯU NHỎ</p><h1>Vườn hoa&nbsp;<span>của ong!</span></h1><p>Giúp bạn Ong ghé thăm và thu thập những bông hoa nhé!</p></div></section><section class="journey" aria-label="Hành trình thu thập hoa"><div class="trail-bee" id="trail-bee"><span class="bee-speech" id="bee-speech" aria-hidden="true" hidden></span><img class="bee" src="docs/design/images/bee-new-happy.png" alt="Bạn ong vàng đang bay"></div><div class="flowers" id="flowers" aria-label="Chưa thu thập bông hoa nào"></div></section><section class="game" aria-labelledby="question"><div class="game-top"><span>🌼 HÀNH TRÌNH CỦA ONG</span><span id="progress">Đã thu thập 0 / 10 bông hoa</span></div><div id="playing"><h2 id="question">Ong thường tìm mật ở đâu?</h2><p class="hint">Bé hãy chọn một hình nhé!</p><div id="answers" class="answers"></div><div class="bottom"><p id="feedback" role="status" aria-live="polite">Chọn hình bé nghĩ là đúng nhé!</p><button id="next" class="next" hidden>Hoa tiếp theo →</button></div></div><div id="result" hidden><h2>Giỏi lắm, bạn nhỏ! 🌟</h2><p>Bé đã giúp ong thu thập đủ 10 bông hoa!</p><button id="restart" class="next">Chơi lại ↻</button></div></section><footer>🌸 Chơi cùng người lớn để khám phá thêm nhé! 🌿</footer></main></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163f27">
+<meta name="description" content="Cùng bạn Ong khám phá khu vườn và tìm đủ mười bông hoa trong trò chơi tranh dành cho bé.">
+<title>Vườn hoa tí hon · Bé cùng ong khám phá</title>
+<link rel="stylesheet" href="style.css">
+<script src="quiz-data.js" defer></script>
+<script src="voice.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="petal-flower" viewBox="0 0 48 48">
+    <path d="M24 10C15-3 4 6 9 16-5 17 0 33 12 32c-4 13 10 20 16 8 8 10 22 0 15-10 13-6 6-20-6-17C34 0 24 0 24 10Z" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="24" cy="24" r="6.2" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="bee-icon" viewBox="0 0 100 100">
+    <path fill="#f9fcff" stroke="#afc9ba" stroke-width="2" d="M49 53C39 11 5 17 13 36q8 19 36 17Zm3 0c9-42 43-36 35-17q-8 19-35 17Z"/>
+    <path fill="#e29b22" d="M46 83 52 92 58 82Z"/>
+    <ellipse cx="51" cy="62" rx="20" ry="24" fill="#ffcf4d"/>
+    <path fill="#403127" d="M32 60q18 10 38 0l-1 9q-18 10-36 0zm5 15q14 8 28 0-12 16-28 0"/>
+    <path d="M44 34q-2-10-11-12m23 12q4-10 12-12" fill="none" stroke="#403127" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="22" r="3.4" fill="#403127"/><circle cx="68" cy="22" r="3.4" fill="#403127"/>
+    <ellipse cx="51" cy="46" rx="20" ry="16" fill="#ffd657"/>
+    <path d="M39 45q3-5 6 0m11 0q3-5 6 0m-16 5q4 7 9 0" fill="none" stroke="#403127" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="37" cy="50" rx="3.5" ry="2.2" fill="#ed8a67"/><ellipse cx="64" cy="50" rx="3.5" ry="2.2" fill="#ed8a67"/>
+  </symbol>
+  <symbol id="hive-icon" viewBox="0 0 100 100">
+    <path d="M6 20q22 6 45 1t42-9" fill="none" stroke="#72552d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M24 18Q5 5 7 32q8 0 17-14ZM76 17q5-17 20-14-1 12-20 14Z" fill="#6aa63f"/>
+    <path stroke="#97642b" stroke-width="4" d="M49 20v13"/>
+    <path d="M40 34h20q13 2 13 10 13 2 11 12 9 5 5 14-2 6-11 7-1 10-12 10H34q-11 0-13-9-10-1-11-9-1-8 7-13-3-10 11-13 1-8 12-9Z" fill="#f7bd39"/>
+    <path d="M29 45h42M19 57h62M14 70h71" fill="none" stroke="#d89124" stroke-width="3" stroke-linecap="round"/>
+    <path d="M42 85V75a9 9 0 1 1 18 0v10Z" fill="#845021"/>
+  </symbol>
+  <symbol id="leaf-icon" viewBox="0 0 100 100">
+    <path d="M16 79C10 38 41 17 86 17c1 42-20 70-60 66Z" fill="#629449"/>
+    <path d="M15 87 73 29M39 65l-4-20m17 8 23-3m-13-7 2-18" stroke="#d0e39e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+</defs>
+</svg>
+<main class="app">
+  <section class="welcome paper-frame" id="welcome" aria-labelledby="game-title">
+    <div class="welcome-content">
+      <span class="welcome-label">Bé cùng ong khám phá</span>
+      <div class="title-cloud"><h1 id="game-title">Vườn hoa<br>tí hon</h1></div>
+      <svg class="welcome-bee" aria-hidden="true"><use href="#bee-icon"></use></svg>
+      <div class="welcome-actions">
+        <p>Cùng bạn Ong tìm đủ 10 bông hoa nhé!</p>
+        <button class="primary" id="start" type="button">Bắt đầu</button>
+        <button class="sound" id="intro-voice-toggle" type="button" aria-pressed="true">🔊 Tắt giọng nói</button>
+      </div>
+    </div>
+  </section>
+  <section class="game paper-frame" id="game" aria-label="Vườn hoa tí hon" hidden>
+    <header class="game-bar">
+      <button class="sound" id="voice-toggle" type="button" aria-pressed="true">🔊 Tắt giọng nói</button>
+      <span class="game-label">Vườn hoa tí hon</span>
+      <output class="count" id="count" aria-label="Số hoa đã thu thập">0/10</output>
+    </header>
+    <p class="voice-status" id="voice-status" role="status"></p>
+    <div class="flower-track" id="flowers" aria-label="Đã thu thập 0 trong 10 bông hoa"></div>
+    <section id="playing" aria-labelledby="question">
+      <div class="question-card">
+        <p class="eyebrow" id="step-label"></p>
+        <h2 id="question" tabindex="-1" hidden></h2>
+        <button class="replay" id="replay" type="button">Nghe lại câu hỏi</button>
+      </div>
+      <p class="instructions" id="q6-note" hidden>Nếu không nghe thấy câu hỏi, người lớn đọc giúp bé nhé.</p>
+      <div id="answers" class="answers"></div>
+      <p id="feedback" role="status" class="feedback">Bé hãy chọn một hình nhé!</p>
+      <button class="primary next" id="next" type="button" hidden>Hoa tiếp theo</button>
+    </section>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <p class="eyebrow">Bạn Ong cảm ơn bé!</p>
+      <h2 id="result-title" tabindex="-1">Đủ 10 bông hoa!</h2>
+      <div class="wreath" id="wreath" aria-hidden="true"><svg class="result-bee"><use href="#bee-icon"></use></svg></div>
+      <p>Bé đã giúp bạn Ong tìm được cả một vòng hoa.</p>
+      <button class="primary" id="restart" type="button">Chơi lại</button>
+    </section>
+  </section>
+</main>
+</body>
+</html>
