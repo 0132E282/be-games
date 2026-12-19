@@ -225,9 +225,21 @@ function showResult() {
   window.scrollTo(0, 0);
 }
 
+const guide = $("story-guide");
 $("start").addEventListener("click", () => {
-  voice?.activate();
   welcome.hidden = true;
+  guide.hidden = false;
+  $("guide-title").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+$("guide-back").addEventListener("click", () => {
+  guide.hidden = true;
+  welcome.hidden = false;
+  $("start").focus();
+});
+$("guide-start").addEventListener("click", () => {
+  voice?.activate();
+  guide.hidden = true;
   game.hidden = false;
   reset();
 });

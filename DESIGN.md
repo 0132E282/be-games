@@ -58,3 +58,7 @@ Bộ hoa vẽ AI: [Mười loài hoa](docs/design/images/flowers-sheet.png), dù
 [Nền intro đã phục hồi sau khi tách ong](docs/design/images/intro-garden-no-bee.png) dùng cùng sprite ong độc lập để tạo chuyển động.
 
 [Ong cầm hoa trong hộp thông báo](docs/design/images/bee-holding-flower.png) là minh họa AI nền trong suốt.
+
+## Hướng dẫn bé chơi
+
+[Mockup hướng dẫn](docs/design/images/story-guide-mockup.png) đề xuất màn hình sau mở đầu: bạn ong nhờ bé tìm 10 bông hoa. Ba hình lớn giải thích nghe câu hỏi, chọn hình và tiếp tục tới hoa kế tiếp; chọn sai được thử lại. Nút “Bắt đầu chơi” dẫn tới câu hỏi đầu tiên. Trên màn hình nhỏ xếp các bước theo chiều dọc; hỗ trợ bàn phím, tương phản, giảm chuyển động và không tự phát âm thanh. Màn hướng dẫn được triển khai bằng các thành phần giao diện độc lập.

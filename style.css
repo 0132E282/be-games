@@ -1349,7 +1349,7 @@ h1 {
     background: url("docs/design/images/flowers-cutout.png") 0 0 / 500% 200%
       no-repeat;
     transform-origin: 50% 93%;
-    animation: garden-sway 3.8s ease-in-out 1 both;
+    animation: garden-sway 3.8s ease-in-out infinite;
     filter: drop-shadow(0 4px 2px #31512b55);
   }
   .garden-flower:nth-child(3n + 2) .flower-art {
@@ -1395,12 +1395,18 @@ h1 {
     background: center/contain no-repeat
       url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Cpath d="M24 10C15-3 4 6 9 16-5 17 0 33 12 32c-4 13 10 20 16 8 8 10 22 0 15-10 13-6 6-20-6-17C34 0 24 0 24 10Z" fill="%23f7b6c7" stroke="%23916650" stroke-width="2"/%3E%3Ccircle cx="24" cy="24" r="6" fill="%23ffcd51"/%3E%3C/svg%3E');
     transform-origin: 50% 85%;
-    animation: garden-sway 3.8s ease-in-out 1 both;
+    animation: garden-sway 3.8s ease-in-out infinite;
   }
   .garden-flower:nth-child(even) .flower-art {
     animation-duration: 3.3s;
     animation-direction: reverse;
   }
+}
+.garden-flower:nth-child(3n + 2) .flower-art {
+  animation-delay: -0.8s;
+}
+.garden-flower:nth-child(3n) .flower-art {
+  animation-delay: -1.6s;
 }
 @media (prefers-reduced-motion: reduce) {
   .flower-art {
@@ -2011,5 +2017,156 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .flight-wing {
     animation: none;
+  }
+}
+
+/* A larger pointing hand helps children identify clickable controls. */
+@media (hover: hover) and (pointer: fine) {
+  .app button:not(:disabled):not([aria-disabled="true"]) {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40' viewBox='0 0 36 40'%3E%3Cpath d='M12 21V6a3 3 0 0 1 6 0v9a3 3 0 0 1 5-1 3 3 0 0 1 5 2 3 3 0 0 1 5 3v7c0 7-4 11-11 11h-4c-4 0-6-2-8-5l-5-7a3 3 0 0 1 5-4l2 3Z' fill='%23fff4c4' stroke='%23583114' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+        15 5,
+      pointer;
+  }
+}
+
+/* Short, readable story before the first question. */
+.app:has(> .story-guide:not([hidden])) {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+.story-guide {
+  min-height: 100svh;
+  padding: clamp(16px, 3vw, 40px);
+  text-align: center;
+  color: #175a20;
+  background:
+    linear-gradient(#b8e9ff45, #b5e96c40),
+    center/cover url("docs/design/images/garden-scene.png");
+}
+.guide-back {
+  display: block;
+  margin: 0;
+}
+.guide-heading {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto 42px;
+}
+.guide-heading h2 {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 5px solid #fff;
+  border-radius: 35px;
+  background: #fff8df;
+  box-shadow: 0 6px 0 #d9bd78;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.12;
+}
+.guide-heading h2:focus {
+  outline: none;
+}
+.guide-heading p {
+  display: table;
+  margin: 12px auto 0;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: #fff9e8e8;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 800;
+}
+.guide-bee {
+  position: absolute;
+  width: clamp(85px, 12vw, 170px);
+  left: -8%;
+  top: -10%;
+}
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.guide-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 35px 20px 20px;
+  border: 5px solid #fff;
+  border-radius: 38px;
+  background: #fff7dff2;
+  box-shadow:
+    0 7px 0 #d9bd78,
+    0 12px 20px #45692b55;
+}
+.guide-number {
+  position: absolute;
+  top: -29px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 4px solid #fff4c3;
+  border-radius: 50%;
+  background: #ffc427;
+  box-shadow: 0 3px 0 #d79511;
+  font-size: 2rem;
+  font-weight: 900;
+}
+.guide-icon {
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  line-height: 1.4;
+}
+.guide-steps strong {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  line-height: 1.15;
+}
+.guide-steps p {
+  margin-top: 9px;
+  font-weight: 700;
+}
+.guide-start {
+  width: min(100%, 550px);
+  margin: 32px auto 8px;
+  color: #683508;
+  background: linear-gradient(#ffe75d, #ffb720);
+  border: 4px solid #fff8df;
+  box-shadow: 0 6px 0 #dc7d12;
+}
+.guide-start:hover {
+  background: linear-gradient(#fff18a, #ffc442);
+}
+@media (max-width: 799px) {
+  .guide-heading {
+    margin: 14px auto 34px;
+  }
+  .guide-heading h2 {
+    padding: 10px 14px;
+  }
+  .guide-bee {
+    position: relative;
+    display: block;
+    width: 110px;
+    left: auto;
+    top: auto;
+    margin: -20px auto -12px;
+  }
+  .guide-steps {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    max-width: 420px;
+  }
+  .guide-steps li {
+    min-height: 190px;
+  }
+  .guide-icon {
+    font-size: 3rem;
   }
 }
